@@ -61,10 +61,10 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .side .s.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .side .new{margin-top:auto;font-size:13px;color:var(--soft);padding:9px 12px}
 /* Fixed height: the window must not grow or shrink as the sample chat plays. */
-.chat{display:flex;flex-direction:column;height:560px;min-width:0}
+.chat{position:relative;display:flex;flex-direction:column;height:560px;min-width:0}
 .top{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
 .top span{color:var(--soft);font-weight:500;font-size:13px}
-.thread{flex:1;min-height:0;padding:22px 240px 22px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden}
+.thread{flex:1;min-height:0;padding:22px 26px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden}
 .thread>*{flex:none}
 .msg{max-width:78%;padding:12px 16px;border-radius:18px;font-size:15.5px;line-height:1.5;animation:rise .45s ease both}
 .msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
@@ -101,16 +101,26 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .field .send{width:36px;height:36px;border-radius:50%;background:var(--ink);flex:none;display:grid;place-items:center;color:#fff;font-size:18px;line-height:1}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--lagoon);vertical-align:-.2em;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.cam{opacity:0;transition:opacity .25s;position:absolute;right:22px;top:66px;width:196px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
-.on .cam{opacity:1}
-.cam .feed{height:128px;background:radial-gradient(120% 90% at 30% 20%,var(--sand),transparent 55%),radial-gradient(90% 80% at 80% 70%,var(--ocean),transparent 60%),linear-gradient(135deg,var(--aqua),var(--lagoon));position:relative}
-.cam .feed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 4px)}
+.cam{opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .25s,transform .25s,visibility .25s;position:absolute;left:0;right:0;margin:auto;top:66px;width:min(330px,100% - 36px);border-radius:20px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.on .cam{opacity:1;visibility:visible;transform:none}
+.cam .feed{position:relative;background:#999}
+.cam video{display:block;width:100%;height:auto;aspect-ratio:662/540;object-fit:cover}
+.hi{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.025em;opacity:0;transition:opacity .25s}
+.idle .hi{opacity:1}
+.made{margin-top:12px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 18px 20px;width:min(360px,100%);background:linear-gradient(150deg,#ffd9a0,#f2a65a);color:#3b2417}
+.made b{display:block;font-size:21px;line-height:1.1;font-weight:800;letter-spacing:-.02em}.made span{display:inline-block;margin-top:12px;background:#3b2417;color:#fff;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:700}.made svg{width:84px;height:84px;flex:none}
 .cam .tag{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;font-weight:700;color:#fff;background:rgba(11,37,64,.55);padding:4px 9px;border-radius:999px;display:flex;gap:6px;align-items:center}
 .cam .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff5a4a}
 .cam .bar{display:flex;gap:6px;padding:10px}
 .cam .bar span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:7px 0;border-radius:9px;background:#e4f3f6}
 .cam .bar span:first-child{background:var(--ink);color:#fff}
 .sample{font-size:13px;color:var(--soft);margin-top:14px}
+
+.ctas .btn svg{margin-right:10px}
+#demo{border:0;padding:0;background:none;width:min(1100px,94vw,150vh);max-width:none;text-align:center;overflow:visible}
+#demo::backdrop{background:rgba(6,26,46,.78)}
+#demo video{display:block;width:100%;height:auto;border-radius:20px;background:#f1fbfc}
+#demo .btn{margin-top:18px}
 
 /* feature tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
@@ -176,9 +186,10 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 footer{padding-block:36px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 
-@media(max-width:900px){.live{white-space:normal;height:54px}.thread{padding:18px}.field p{height:48px}.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.cam{display:none}.install{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.msg{max-width:90%}}
+@media(max-width:900px){.chat{height:602px}.live{white-space:normal;height:54px}.thread{padding:18px}.field p{height:48px}.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.install{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.msg{max-width:90%}}
 @media(max-width:900px){.tiles,.agents{gap:14px}.agent{padding:22px}.tile{padding:20px;min-height:250px}.tile h3{font-size:21px}.tile p{font-size:14.5px}.stack span{font-size:12.5px;padding:7px 11px}.stack span:nth-child(2){margin-left:8px}.stack span:nth-child(3){margin-left:16px}}
 @media(min-width:680px) and (max-width:1180px){.tile p{min-height:3.1em;text-wrap:balance}}
+@media(max-width:520px){.msg.ai{max-width:96%}.made{padding:14px}.made b{font-size:17px}.made span{margin-top:9px;padding:5px 11px;white-space:nowrap}.made svg{width:62px;height:62px}}
 @media(max-width:679px){.tiles,.agents{grid-template-columns:minmax(0,1fr);gap:20px}.agent{padding:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
 </style>
@@ -199,17 +210,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   <div class="wrap center">
     <h1>Sign to your AI.</h1>
     <p class="sub">Sign Language, translated into your prompt.</p>
-    <div class="ctas"><a class="btn main" href="#install">Install for macOS</a><a class="btn" href="#how">See how it works</a></div>
+    <div class="ctas"><a class="btn main" href="#install">Install for macOS</a><a class="btn" id="watch" href="signcode-demo.mp4"><svg width="13" height="15" viewBox="0 0 13 15" fill="currentColor" aria-hidden="true"><path d="M0 1.6C0 .4 1.3-.3 2.3.3l9.6 5.9c1 .6 1 2 0 2.6l-9.6 5.9c-1 .6-2.3-.1-2.3-1.3z"/></svg>Watch the demo</a></div>
 
-    <div class="win" id="win" role="img" aria-label="A chat app window. The person signs, clicks Done, and their words go into the message box. They send it and the AI replies.">
+    <div class="win" id="win" role="img" aria-label="A chat app window. A person signs “I want to build a website for my coffee shop” to the camera and clicks Done. The words go into the message box. They send it, and the AI replies with a coffee shop website.">
       <aside class="side" aria-hidden="true">
         <div class="dots"><b></b><b></b><b></b></div>
-        <div class="s on">Fix login bug</div><div class="s">Dark mode toggle</div><div class="s">Reef scene in three.js</div><div class="s">Release notes</div>
+        <div class="s on">Coffee shop website</div><div class="s">Dark mode toggle</div><div class="s">Reef scene in three.js</div><div class="s">Release notes</div>
         <div class="new">+ New session</div>
       </aside>
       <div class="chat">
-        <div class="top">Fix login bug <span>· web-app</span></div>
+        <div class="top">Coffee shop website</div>
         <div class="thread" id="thread"></div>
+        <p class="hi" aria-hidden="true">What should we build?</p>
+        <div class="cam" aria-hidden="true"><div class="feed"><video id="signer" muted playsinline preload="auto" poster="signer.jpg" src="signer.mp4" width="662" height="540"></video><span class="tag">Camera on</span></div><div class="bar"><span>Done</span></div></div>
         <div class="above">
           <div class="signband"><i class="rec"></i><span id="state">Camera on</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
           <div class="live" id="live"></div>
@@ -219,9 +232,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
           <span class="signbtn" aria-hidden="true"><svg fill="currentColor" aria-hidden="true"><use href="#hands"/></svg></span>
         </div>
       </div>
-      <div class="cam" aria-hidden="true"><div class="feed"><span class="tag">Camera on</span></div><div class="bar"><span>Done</span></div></div>
     </div>
-    <p class="sample">Sample session</p>
+    <p class="sample">Sample session, signed by a Sign-Speak avatar</p>
   </div>
 </section>
 
@@ -281,6 +293,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 </section>
 </main>
 
+<dialog id="demo" aria-label="SignCode demo video">
+  <video controls playsinline preload="none" poster="signcode-demo.jpg" src="signcode-demo.mp4" width="1920" height="1080"></video>
+  <form method="dialog"><button class="btn" autofocus>Close</button></form>
+</dialog>
+
 <footer>
 <div class="wrap"><span>SignCode · MIT</span><span>Not affiliated with Anthropic, OpenAI or Sign-Speak.</span></div></footer>
 
@@ -290,41 +307,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Sample script for the hero window: words show while signing, Done puts them in the box, then they're sent.
-  const script = [
-    { me: ['Fix the login bug', 'and add a test', 'for expired tokens.'],
-      ai: 'Found it: the token check ran before the clock was synced. Fixed, and the new test passes.', file: ['auth/session.ts', '+12', '−3'] },
-    { me: ['Great.', 'Now open a pull request.'],
-      ai: 'Opened “Fix expired-token login” with the test attached.' },
-  ];
-  const thread = $('thread'), draft = $('draft'), state = $('state'), live = $('live'), win = $('win');
+  // The sample in the hero window. To swap the signer, change the video and picture
+  // on #signer above, and put what is signed here.
+  const signed = 'I want to build a website for my coffee shop.';
+  const reply = `Your coffee shop website is ready.<div class="made"><div><b>Good coffee,<br>every morning.</b><span>See the menu</span></div><svg viewBox="0 0 190 175" fill="none" aria-hidden="true"><path d="M62 56c-10-12 10-20 0-34M92 56c-10-12 10-20 0-34M122 56c-10-12 10-20 0-34" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/><path d="M134 90h14a22 22 0 0 1 0 44h-18" stroke="#fff" stroke-width="13"/><path d="M34 76h104v48a40 40 0 0 1-40 40H74a40 40 0 0 1-40-40z" fill="#fff"/><path d="M34 76h104v14H34z" fill="#6b3f22"/></svg></div>`;
+  const thread = $('thread'), draft = $('draft'), state = $('state'), live = $('live'), win = $('win'), signer = $('signer');
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const bubble = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; thread.append(d); while (thread.children.length > 4) thread.firstChild.remove(); return d };
-  const setDraft = parts => { draft.innerHTML = parts.length ? esc(parts.join(' ')) + '<span class="caret"></span>' : '<span class="ph">Sign or type a message…</span>' };
+  const bubble = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; thread.append(d); return d };
+  const setDraft = text => { draft.innerHTML = text ? esc(text) + '<span class="caret"></span>' : '<span class="ph">Sign or type a message…</span>' };
 
+  // Resolves once the window is on screen, so the video doesn't run unseen.
+  let seen = true, wake = () => {};
+  new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (seen) wake() }, { threshold: .2 }).observe(win);
+  const onScreen = () => seen ? Promise.resolve() : new Promise(r => wake = r);
+
+  // Plays the clip and shows the words along with it. If the browser won't play it, the words still come.
+  async function sign() {
+    const words = signed.split(' '), start = performance.now();
+    signer.currentTime = 0;
+    await signer.play().catch(() => {});
+    for (;;) {
+      const length = signer.duration || 3, at = signer.paused && !signer.ended ? (performance.now() - start) / 1000 : signer.currentTime;
+      live.textContent = words.slice(0, Math.floor(Math.max(0, at - .4) / (length - .5) * words.length)).join(' ');
+      if (signer.ended || at >= length || performance.now() - start > (length + 4) * 1000) break;
+      await wait(80);
+    }
+    live.textContent = signed;
+  }
   async function play() {
     for (;;) {
-      thread.innerHTML = '';
-      for (const turn of script) {
-        const parts = [];
-        win.className = 'win on'; state.textContent = 'Camera on'; live.textContent = '';
-        for (const p of turn.me) { await wait(900); parts.push(p); live.textContent = parts.join(' ') }
-        await wait(1000); win.className = 'win fin'; state.textContent = 'Finishing your text…';
-        await wait(900); win.className = 'win'; setDraft(parts);
-        await wait(1500);
-        bubble('msg me', `${esc(parts.join(' '))}<br><small>Signed</small>`); setDraft([]);
-        const t = bubble('typing', '<i></i><i></i><i></i>'); await wait(1300); t.remove();
-        bubble('msg ai', esc(turn.ai) + (turn.file ? `<div class="file">${esc(turn.file[0])} <b>${turn.file[1]}</b> <s>${turn.file[2]}</s></div>` : ''));
-        await wait(1800);
-      }
-      await wait(2500);
+      thread.innerHTML = ''; live.textContent = ''; signer.currentTime = 0;
+      win.className = 'win idle'; await onScreen(); await wait(1100);
+      win.className = 'win on'; state.textContent = 'Camera on'; await wait(500);
+      await sign();
+      await wait(700); win.className = 'win fin'; state.textContent = 'Finishing your text…';
+      await wait(800); win.className = 'win'; setDraft(signed);
+      await wait(1500);
+      bubble('msg me', `${esc(signed)}<br><small>Signed</small>`); setDraft('');
+      const t = bubble('typing', '<i></i><i></i><i></i>'); await wait(1300); t.remove();
+      bubble('msg ai', reply);
+      await wait(4500);
     }
   }
   if (reduced) {
-    bubble('msg me', `${esc(script[0].me.join(' '))}<br><small>Signed</small>`);
-    bubble('msg ai', esc(script[0].ai));
-    setDraft(script[1].me);
+    bubble('msg me', `${esc(signed)}<br><small>Signed</small>`);
+    bubble('msg ai', reply);
   } else play();
+
+  // Demo video
+  const demo = $('demo'), film = demo.querySelector('video');
+  $('watch').addEventListener('click', e => { e.preventDefault(); demo.showModal(); film.play().catch(() => {}) });
+  demo.addEventListener('close', () => { film.pause(); film.currentTime = 0 });
+  demo.addEventListener('click', e => { if (e.target === demo) demo.close() });
 
   // Install card
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
