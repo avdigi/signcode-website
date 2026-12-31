@@ -164,11 +164,13 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .priv span.w{background:#fff0ea;color:#b8402a}
 
 /* sign-speak */
-.by{align-items:center}
-.by .btn{margin-top:26px}
-.by .stage{align-self:stretch;min-height:260px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(160deg,#dcecff,#b9d7ff)}
-.by .tile-icon{padding:28px;border-radius:36px;background:#fff;box-shadow:0 24px 48px -20px rgba(30,70,150,.45)}
-.by img{display:block;width:80px;height:81px;object-fit:cover;object-position:0 0}
+.by{border-radius:32px;padding:clamp(28px,4vw,44px) clamp(28px,5vw,56px);background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:22px 28px;flex-wrap:wrap}
+.by .who{flex:1 1 380px;display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
+.by .tile-icon{flex:none;padding:clamp(14px,1.8vw,20px);border-radius:clamp(22px,2.6vw,30px);background:#eef4ff}
+.by img{display:block;width:clamp(44px,5.4vw,64px);aspect-ratio:158/160;height:auto;object-fit:cover;object-position:0 0}
+.by h2{font-size:clamp(25px,3.6vw,40px)}
+.by .sub{margin-top:8px;font-size:clamp(16px,1.8vw,19px);line-height:1.4}
+@media(max-width:640px){.by .btn{width:100%}}
 
 footer{padding-block:36px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
@@ -267,9 +269,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 
 <section id="sign-speak" style="padding-top:0">
   <div class="wrap">
-    <div class="install by">
-      <div><h2>Powered by <span style="white-space:nowrap">Sign-Speak.</span></h2><p class="sub">Their AI turns your signing into English.</p><a class="btn main" href="https://www.sign-speak.com" target="_blank" rel="noopener">Visit Sign-Speak</a></div>
-      <div class="stage"><span class="tile-icon"><img src="sign-speak-logo.png" alt="Sign-Speak logo"></span></div>
+    <div class="by">
+      <div class="who"><span class="tile-icon"><img src="sign-speak-logo.png" alt="Sign-Speak logo"></span><div><h2>Powered by <span style="white-space:nowrap">Sign-Speak.</span></h2><p class="sub">Their AI turns your signing into English.</p></div></div>
+      <a class="btn main" href="https://www.sign-speak.com" target="_blank" rel="noopener">Visit Sign-Speak</a>
     </div>
   </div>
 </section>
