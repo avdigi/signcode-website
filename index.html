@@ -163,13 +163,14 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .priv span{background:var(--card);box-shadow:0 8px 20px -14px rgba(0,0,0,.35);border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px}
 .priv span.w{background:#fff0ea;color:#b8402a}
 
+/* sign-speak */
+.by{align-items:center}
+.by .btn{margin-top:26px}
+.by .stage{align-self:stretch;min-height:260px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(160deg,#dcecff,#b9d7ff)}
+.by .tile-icon{padding:28px;border-radius:36px;background:#fff;box-shadow:0 24px 48px -20px rgba(30,70,150,.45)}
+.by img{display:block;width:80px;height:81px;object-fit:cover;object-position:0 0}
+
 footer{padding-block:36px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
-footer .thanks{margin-bottom:32px}
-.thanks a{flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 26px;padding:28px;border-radius:26px;background:#fff;box-shadow:var(--shadow);color:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
-.thanks img{height:44px;width:auto;display:block}
-.thanks b{color:#2a66c8;font-weight:700}
-.thanks i{font-style:normal;display:inline-block;transition:transform .2s}
-.thanks a:hover i{transform:translateX(4px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 
 @media(max-width:900px){.live{white-space:normal;height:54px}.thread{padding:18px}.field p{height:48px}.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.cam{display:none}.tiles,.agents{grid-template-columns:minmax(0,1fr)}.install{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.msg{max-width:90%}}
@@ -263,10 +264,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
     <div class="priv"><span>Camera only while signing</span><span>No microphone</span><span>Key stays in your Keychain</span><span class="w">Video is processed by Sign-Speak</span></div>
   </div>
 </section>
+
+<section id="sign-speak" style="padding-top:0">
+  <div class="wrap">
+    <div class="install by">
+      <div><h2>Powered by <span style="white-space:nowrap">Sign-Speak.</span></h2><p class="sub">Their AI turns your signing into English.</p><a class="btn main" href="https://www.sign-speak.com" target="_blank" rel="noopener">Visit Sign-Speak</a></div>
+      <div class="stage"><span class="tile-icon"><img src="sign-speak-logo.png" alt="Sign-Speak logo"></span></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-<div class="wrap thanks"><a href="https://www.sign-speak.com" target="_blank" rel="noopener"><span>Sign language recognition by</span><img src="sign-speak-logo.png" alt="Sign-Speak" width="721" height="160"><b>Visit Sign-Speak <i aria-hidden="true">→</i></b></a></div>
 <div class="wrap"><span>SignCode · MIT</span><span>Not affiliated with Anthropic, OpenAI or Sign-Speak.</span></div></footer>
 
 <script>
