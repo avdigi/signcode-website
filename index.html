@@ -164,6 +164,12 @@ header nav .btn{min-height:40px;padding:0 18px;font-size:14px;color:#fff}
 .priv span.w{background:#fff0ea;color:#b8402a}
 
 footer{padding-block:36px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+footer .thanks{margin-bottom:32px}
+.thanks a{flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 26px;padding:28px;border-radius:26px;background:#fff;box-shadow:var(--shadow);color:var(--soft);font-size:15px;font-weight:600;text-decoration:none}
+.thanks img{height:44px;width:auto;display:block}
+.thanks b{color:#2a66c8;font-weight:700}
+.thanks i{font-style:normal;display:inline-block;transition:transform .2s}
+.thanks a:hover i{transform:translateX(4px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 
 @media(max-width:900px){.live{white-space:normal;height:54px}.thread{padding:18px}.field p{height:48px}.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.cam{display:none}.tiles,.agents{grid-template-columns:minmax(0,1fr)}.install{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.msg{max-width:90%}}
@@ -259,7 +265,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 </section>
 </main>
 
-<footer><div class="wrap"><span>SignCode · MIT · Recognition by Sign-Speak</span><span>Not affiliated with Anthropic, OpenAI or Sign-Speak.</span></div></footer>
+<footer>
+<div class="wrap thanks"><a href="https://www.sign-speak.com" target="_blank" rel="noopener"><span>Sign language recognition by</span><img src="sign-speak-logo.png" alt="Sign-Speak" width="721" height="160"><b>Visit Sign-Speak <i aria-hidden="true">→</i></b></a></div>
+<div class="wrap"><span>SignCode · MIT</span><span>Not affiliated with Anthropic, OpenAI or Sign-Speak.</span></div></footer>
 
 <script>
 {
