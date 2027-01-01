@@ -6,5 +6,5 @@ One page, no build step. Edit `index.html` and push to `main`; GitHub Pages publ
 
 ## Demo
 
-- `signer.mp4` and `signer.jpg` (its first frame) are the person signing in the window at the top. They're a placeholder made with a Sign-Speak avatar. To swap them, add the new clip under a new file name, so browsers don't keep the old one, then change `#signer`, `signed` and the "Sample session" line in `index.html`.
+- `signing.mp4` and `signing.jpg` show the ASL signer in the sample session. Keep the `signed` text in `index.html` in sync with the clip.
 - `signcode-demo.mp4` and `signcode-demo.jpg` are the full video behind "Watch the demo".
